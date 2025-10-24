@@ -2,105 +2,52 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>BUZZARD Login</title>
+<title>BUZZARD Expense Tracking System</title>
 <style>
-    body {
-        margin: 0;
-        font-family: Arial, sans-serif;
-        background: #001f3f; /* Navy blue */
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        color: #fff;
-    }
-    .login-container {
-        background: #001f3f;
-        border: 2px solid #ff69b4; /* Pink border */
-        border-radius: 15px;
-        padding: 40px;
-        width: 420px;
-        box-shadow: 0 0 20px rgba(0,0,0,0.5);
-        text-align: center;
-    }
-    .title {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        margin-bottom: 10px;
-    }
-    .title img {
-        width: 40px; /* small logo */
-        height: 40px;
-    }
-    .title h1 {
-        font-size: 22px;
-        color: #ff69b4;
-        margin: 0;
-    }
-    .login-container h2 {
-        margin-bottom: 30px;
-        font-size: 20px;
-        color: #ffb6c1;
-    }
-    input[type="text"], input[type="password"] {
-        width: 100%;
-        padding: 15px;
-        margin: 10px 0;
-        border: 2px solid #ff69b4;
-        border-radius: 8px;
-        font-size: 16px;
-        background: #001f3f;
-        color: #fff;
-    }
-    input[type="text"]::placeholder, input[type="password"]::placeholder {
-        color: #ffb6c1;
-    }
-    button {
-        width: 100%;
-        padding: 15px;
-        margin-top: 20px;
-        background: #ff69b4;
-        border: none;
-        border-radius: 8px;
-        color: #fff;
-        font-size: 18px;
-        cursor: pointer;
-        transition: background 0.3s ease;
-    }
-    button:hover {
-        background: #ff1493;
-    }
-    .flash-messages {
-        margin-bottom: 20px;
-        font-size: 14px;
-        color: #ffb6c1;
-    }
+body {
+    font-family: Arial, sans-serif;
+    background-color: navy;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+.login-container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    width: 400px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+h2 {
+    color: navy;
+    margin-bottom: 20px;
+}
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+button {
+    background-color: pink;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
 </style>
 </head>
 <body>
 <div class="login-container">
-    <div class="title">
-        <img src="{{ url_for('static', filename='logo.png') }}" alt="BUZZARD Logo">
-        <h1>BUZZARD Expense Tracking System</h1>
-    </div>
-
-    <h2>Login</h2>
-
-    {% with messages = get_flashed_messages(with_categories=true) %}
-      {% if messages %}
-        <div class="flash-messages">
-        {% for category, message in messages %}
-          <div>{{ message }}</div>
-        {% endfor %}
-        </div>
-      {% endif %}
-    {% endwith %}
-
-    <form method="post">
-        <input type="text" name="username" placeholder="Username" required>
-        <input type="password" name="password" placeholder="Password" required>
+    <h2>BUZZARD Expense Tracking System</h2>
+    <form method="POST">
+        <input type="text" name="username" placeholder="Username" required><br>
+        <input type="password" name="password" placeholder="Password" required><br>
         <button type="submit">Login</button>
     </form>
 </div>

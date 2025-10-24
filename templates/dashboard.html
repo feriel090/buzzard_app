@@ -1,44 +1,16 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>BUZZARD Expense Tracker</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<meta charset="UTF-8">
+<title>Dashboard</title>
 </head>
 <body>
-    <h2>Welcome, {{ username }}!</h2>
-    <a href="/logout">Logout</a>
-
-    <h3>Add Expense</h3>
-    <form method="POST" enctype="multipart/form-data">
-        <input type="text" name="category" placeholder="Category" required><br>
-        <input type="number" step="0.01" name="amount" placeholder="Amount" required><br>
-        <input type="text" name="description" placeholder="Description"><br>
-        <input type="file" name="receipt"><br><br>
-        <button type="submit">Add Expense</button>
-    </form>
-
-    <h3>Your Expenses</h3>
-    <ul>
-        {% for e in expenses %}
-            <li>{{ e[0] }} - {{ e[1] }} - {{ e[2] }}
-                {% if e[3] %} <a href="{{ e[3] }}">Receipt</a> {% endif %}
-            </li>
-        {% endfor %}
-    </ul>
-
-    <h3>Expenses by Category</h3>
-    <canvas id="chart"></canvas>
-    <script>
-        const ctx = document.getElementById('chart').getContext('2d');
-        const data = {
-            labels: [{% for c,a in chart_data %}'{{ c }}',{% endfor %}],
-            datasets: [{
-                label: 'Total Spending',
-                data: [{% for c,a in chart_data %}{{ a }},{% endfor %}],
-                backgroundColor: 'rgba(54, 162, 235, 0.6)'
-            }]
-        };
-        const chart = new Chart(ctx, { type: 'bar', data: data });
-    </script>
+<h1>Welcome to Buzzard Expense Tracking System!</h1>
+<p>Your role: {{ role }}</p>
+<ul>
+    <li><a href="/finance">Finance Section</a></li>
+    <li><a href="/hr">HR Section</a></li>
+    <li><a href="/logout">Logout</a></li>
+</ul>
 </body>
 </html>

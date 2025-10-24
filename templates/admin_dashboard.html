@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+<style>
+body { font-family: Arial; background: #1a1a2e; color: white; }
+.container { max-width: 800px; margin: 50px auto; background:#162447; padding: 20px; border-radius:10px;}
+table { width: 100%; border-collapse: collapse; margin-bottom: 20px;}
+th, td { border: 1px solid #f64c72; padding: 10px; text-align: left;}
+th { background: #f64c72; color: white; }
+input, select { padding: 10px; margin: 5px 0; width: 100%; border-radius: 6px; border: none;}
+button { padding: 10px 20px; border: none; background: #f64c72; color: white; border-radius:6px; cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Admin Dashboard</h2>
+
+<h3>Create Employee Account</h3>
+<form method="POST">
+<input type="text" name="username" placeholder="Username" required>
+<input type="password" name="password" placeholder="Temporary Password" required>
+<select name="role" required>
+  <option value="user">User</option>
+  <option value="finance">Finance</option>
+  <option value="hr">HR</option>
+  <option value="admin">Admin</option>
+</select>
+<input type="password" name="admin_secret" placeholder="Admin Secret Password" required>
+<button type="submit">Create Account</button>
+</form>
+
+<h3>All Users</h3>
+<table>
+<tr><th>ID</th><th>Username</th><th>Role</th><th>Created At</th></tr>
+{% for user in users %}
+<tr>
+<td>{{ user.id }}</td>
+<td>{{ user.username }}</td>
+<td>{{ user.role }}</td>
+<td>{{ user.created_at }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="/dashboard" style="color:#f64c72;">Back to Dashboard</a>
+</div>
+</body>
+</html>
